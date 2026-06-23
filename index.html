@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inova FAG 2026</title>
+    <meta
+      name="description"
+      content="Inscreva-se no Inova FAG 2026: três dias de palestras sobre tecnologia, empreendedorismo e ciência no Centro Universitário FAG."
+    />
+
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===================== HEADER ===================== -->
+    <header class="fag-header" id="topo">
+      <div class="fag-header__conteudo">
+        <div class="fag-logo">
+          <img
+            class="fag-logo__imagem"
+            src="https://fag.edu.br/logos/logo-nav.svg"
+            alt="Logo Centro Universitário FAG"
+          />
+          <span class="fag-logo__divisor" aria-hidden="true"></span>
+          <span class="fag-logo__evento">INOVA 2026</span>
+        </div>
+
+        <nav class="fag-nav" aria-label="Navegação principal">
+          <a class="fag-nav__link" href="#sobre">O evento</a>
+          <a class="fag-nav__link" href="#pilares">Pilares</a>
+          <a class="fag-nav__link" href="#cronograma">Cronograma</a>
+          <button
+            class="fag-btn-submit fag-nav__cta"
+            id="btnNavInscricao"
+            type="button"
+          >
+            Inscrever-se
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================== HERO (RF01) ===================== -->
+      <section class="fag-hero" id="hero" aria-labelledby="hero-titulo">
+        <div class="fag-hero__conteudo">
+          <div class="fag-hero__texto">
+            <p class="fag-hero__eyebrow">
+              Centro Universitário FAG · Toledo, PR
+            </p>
+            <h1 class="fag-hero__titulo" id="hero-titulo">
+              INOVA<span class="fag-hero__titulo-destaque">FAG</span>
+            </h1>
+            <p class="fag-hero__slogan">
+              Onde a sala de aula vira ponto de partida. Três dias para conectar
+              quem estuda com quem está construindo o futuro.
+            </p>
+
+            <dl class="fag-hero__info">
+              <div class="fag-hero__info-item">
+                <dt>Data</dt>
+                <dd>14 a 16 de outubro de 2026</dd>
+              </div>
+              <div class="fag-hero__info-item">
+                <dt>Local</dt>
+                <dd>Centro Universitário FAG, Toledo — PR</dd>
+              </div>
+            </dl>
+
+            <button
+              class="fag-btn-submit fag-hero__cta"
+              id="btnHeroInscricao"
+              type="button"
+            >
+              Garantir minha vaga
+            </button>
+          </div>
+
+          <div class="fag-hero__credencial" aria-hidden="true">
+            <article class="fag-ticket">
+              <div class="fag-ticket__topo">
+                <span class="fag-ticket__rotulo">Credencial de acesso</span>
+                <span class="fag-ticket__codigo">#IF26</span>
+              </div>
+              <div class="fag-ticket__corpo">
+                <span class="fag-ticket__evento">INOVA FAG</span>
+                <span class="fag-ticket__ano">2026</span>
+              </div>
+              <div class="fag-ticket__perfuracao"></div>
+              <div class="fag-ticket__rodape">
+                <div class="fag-ticket__rodape-item">
+                  <span class="fag-ticket__rodape-label">Trilhas</span>
+                  <span class="fag-ticket__rodape-valor"
+                    >Tech · Negócios · Ciência</span
+                  >
+                </div>
+                <div class="fag-ticket__rodape-item">
+                  <span class="fag-ticket__rodape-label">Status</span>
+                  <span class="fag-ticket__rodape-valor fag-ticket__status"
+                    >Inscrições abertas</span
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SOBRE O EVENTO (RF02) ===================== -->
+      <section class="fag-sobre" id="sobre" aria-labelledby="sobre-titulo">
+        <div class="fag-secao__cabecalho">
+          <p class="fag-secao__eyebrow">O evento</p>
+          <h2 class="fag-secao__titulo" id="sobre-titulo">
+            Um evento, três formas de pensar o futuro
+          </h2>
+          <p class="fag-secao__descricao">
+            O Inova FAG nasceu para encurtar a distância entre o conteúdo da
+            grade curricular e o que está sendo construído fora da universidade
+            agora. Reunimos profissionais, pesquisadores e empreendedores da
+            região para três dias de palestras, rodas de conversa e
+            demonstrações práticas — pensados para quem ainda está decidindo
+            qual caminho seguir e para quem já está construindo o seu.
+          </p>
+        </div>
+
+        <!-- Cards dos 3 pilares -->
+        <div class="fag-pilares" id="pilares">
+          <article class="fag-card fag-card--tecnologia">
+            <span class="fag-card__numero">01</span>
+            <h3 class="fag-card__titulo">Tecnologia</h3>
+            <p class="fag-card__texto">
+              Desenvolvimento de software, infraestrutura e inteligência
+              artificial aplicada a problemas reais de empresas da região.
+              Palestras com quem programa todos os dias.
+            </p>
+          </article>
+
+          <article class="fag-card fag-card--empreendedorismo">
+            <span class="fag-card__numero">02</span>
+            <h3 class="fag-card__titulo">Empreendedorismo</h3>
+            <p class="fag-card__texto">
+              Histórias de quem saiu da ideia para o CNPJ. Modelos de negócio,
+              captação e os erros que custaram caro antes de dar certo —
+              contados por quem viveu.
+            </p>
+          </article>
+
+          <article class="fag-card fag-card--ciencia">
+            <span class="fag-card__numero">03</span>
+            <h3 class="fag-card__titulo">Ciência</h3>
+            <p class="fag-card__texto">
+              Pesquisa aplicada e iniciação científica saindo do laboratório
+              para o mercado. Como transformar uma pergunta acadêmica em
+              produto, patente ou publicação.
+            </p>
+          </article>
+        </div>
+
+        <!-- Cronograma / linha do tempo -->
+        <div class="fag-cronograma" id="cronograma">
+          <h3 class="fag-cronograma__titulo">Cronograma dos três dias</h3>
+
+          <ol class="fag-timeline">
+            <li class="fag-timeline__item">
+              <div class="fag-timeline__marcador" aria-hidden="true"></div>
+              <div class="fag-timeline__conteudo">
+                <span class="fag-timeline__dia">Dia 1 — 14/10</span>
+                <h4 class="fag-timeline__evento">
+                  Abertura &amp; Trilha Tecnologia
+                </h4>
+                <p class="fag-timeline__descricao">
+                  Credenciamento, palestra magna e painel sobre o mercado de
+                  tecnologia no oeste do Paraná.
+                </p>
+              </div>
+            </li>
+
+            <li class="fag-timeline__item">
+              <div class="fag-timeline__marcador" aria-hidden="true"></div>
+              <div class="fag-timeline__conteudo">
+                <span class="fag-timeline__dia">Dia 2 — 15/10</span>
+                <h4 class="fag-timeline__evento">Trilha Empreendedorismo</h4>
+                <p class="fag-timeline__descricao">
+                  Rodas de conversa com fundadores locais e workshop prático de
+                  modelagem de negócio.
+                </p>
+              </div>
+            </li>
+
+            <li class="fag-timeline__item">
+              <div class="fag-timeline__marcador" aria-hidden="true"></div>
+              <div class="fag-timeline__conteudo">
+                <span class="fag-timeline__dia">Dia 3 — 16/10</span>
+                <h4 class="fag-timeline__evento">
+                  Trilha Ciência &amp; Encerramento
+                </h4>
+                <p class="fag-timeline__descricao">
+                  Apresentação de projetos de iniciação científica e cerimônia
+                  de encerramento com certificados.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== FORMULÁRIO (RF03 / RF04) ===================== -->
+      <section
+        class="fag-inscricao"
+        id="inscricao"
+        aria-labelledby="inscricao-titulo"
+      >
+        <div class="fag-inscricao__cabecalho">
+          <p class="fag-secao__eyebrow">Inscrição</p>
+          <h2 class="fag-secao__titulo" id="inscricao-titulo">
+            Garanta sua vaga no Inova FAG 2026
+          </h2>
+          <p class="fag-secao__descricao">
+            As vagas são limitadas por trilha. Preencha os campos abaixo e te
+            avisamos por e-mail com todos os detalhes.
+          </p>
+        </div>
+
+        <article class="fag-form-card">
+          <form class="fag-form" id="formInscricao" novalidate>
+            <div class="fag-form__campo">
+              <label class="fag-form__rotulo" for="inputNome"
+                >Nome completo</label
+              >
+              <input
+                class="fag-form__input"
+                type="text"
+                id="inputNome"
+                name="inputNome"
+                placeholder="Como você gostaria de ser chamado(a)?"
+                autocomplete="name"
+              />
+              <span class="fag-form__erro" id="erroNome" role="alert"></span>
+            </div>
+
+            <div class="fag-form__campo">
+              <label class="fag-form__rotulo" for="inputEmail">E-mail</label>
+              <input
+                class="fag-form__input"
+                type="email"
+                id="inputEmail"
+                name="inputEmail"
+                placeholder="seuemail@exemplo.com"
+                autocomplete="email"
+              />
+              <span class="fag-form__erro" id="erroEmail" role="alert"></span>
+            </div>
+
+            <div class="fag-form__campo">
+              <label class="fag-form__rotulo" for="selectCurso"
+                >Curso ou área de interesse</label
+              >
+              <select
+                class="fag-form__input fag-form__select"
+                id="selectCurso"
+                name="selectCurso"
+              >
+                <option value="" disabled selected>Selecione uma opção</option>
+                <option value="engenharia-software">
+                  Engenharia de Software
+                </option>
+                <option value="administracao">Administração</option>
+                <option value="direito">Direito</option>
+                <option value="medicina-veterinaria">
+                  Medicina Veterinária
+                </option>
+                <option value="agronomia">Agronomia</option>
+                <option value="psicologia">Psicologia</option>
+                <option value="visitante">
+                  Não sou aluno(a) — apenas visitante
+                </option>
+                <option value="outro">Outro</option>
+              </select>
+              <span class="fag-form__erro" id="erroCurso" role="alert"></span>
+            </div>
+
+            <button
+              class="fag-btn-submit fag-form__botao"
+              id="btnInscrever"
+              type="submit"
+            >
+              Inscrever-se
+            </button>
+
+            <p
+              class="fag-form__mensagem"
+              id="mensagemFeedback"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </article>
+      </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="fag-footer">
+      <div class="fag-footer__conteudo">
+        <div class="fag-footer__bloco">
+          <div class="fag-logo fag-logo--footer">
+            <img
+              class="fag-logo__imagem"
+              src="https://fag.edu.br/logos/logo-nav.svg"
+              alt="Logo Centro Universitário FAG"
+            />
+            <span class="fag-logo__divisor" aria-hidden="true"></span>
+            <span class="fag-logo__evento">INOVA 2026</span>
+          </div>
+          <p class="fag-footer__texto">
+            Centro Universitário Assis Gurgacz · Toledo, Paraná
+          </p>
+        </div>
+
+        <nav class="fag-footer__nav" aria-label="Links do rodapé">
+          <a class="fag-footer__link" href="#sobre">O evento</a>
+          <a class="fag-footer__link" href="#pilares">Pilares</a>
+          <a class="fag-footer__link" href="#cronograma">Cronograma</a>
+          <a class="fag-footer__link" href="#inscricao">Inscrição</a>
+        </nav>
+
+        <p class="fag-footer__copy">
+          &copy; 2026 Centro Universitário FAG. Projeto acadêmico — Programação
+          Web.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Modal de feedback (sucesso / erro) -->
+    <div class="fag-modal" id="modalFeedback" hidden>
+      <div
+        class="fag-modal__caixa"
+        role="alertdialog"
+        aria-labelledby="modalTitulo"
+        aria-describedby="modalTexto"
+      >
+        <span
+          class="fag-modal__icone"
+          id="modalIcone"
+          aria-hidden="true"
+        ></span>
+        <h3 class="fag-modal__titulo" id="modalTitulo"></h3>
+        <p class="fag-modal__texto" id="modalTexto"></p>
+        <button
+          class="fag-btn-submit fag-modal__botao"
+          id="btnFecharModal"
+          type="button"
+        >
+          Entendi
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

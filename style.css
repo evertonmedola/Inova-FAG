@@ -1,0 +1,808 @@
+/* =========================================================
+   INOVA FAG 2026 — style.css
+   Abordagem: Mobile First (RNF03)
+   Layout: Flexbox + Grid combinados (RNF02)
+   Paleta: identidade visual FAG — verde, branco, vermelho (RNF04)
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. DESIGN TOKENS
+   --------------------------------------------------------- */
+:root {
+  /* Cores institucionais FAG */
+  --fag-cor-verde-escuro: #0b3d2e;
+  --fag-cor-verde-vivo: #1f8a53;
+  --fag-cor-verde-claro: #e4f0e8;
+  --fag-cor-vermelho: #c8102e;
+  --fag-cor-branco-osso: #f7f5f0;
+  --fag-cor-branco: #ffffff;
+  --fag-cor-texto: #10241c;
+  --fag-cor-texto-suave: #4f6358;
+  --fag-cor-header: #c0ddcc;
+  --fag-cor-texto-header: #ffffff;
+  --fag-cor-texto-header-hover: #cfcece;
+  --fag-cor-botao: #47ad4c;
+  --fag-cor-botao-hover: #1b6b2d;
+
+  /* Tipografia */
+  --fag-fonte-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --fag-fonte-corpo: "Inter", "Segoe UI", sans-serif;
+  --fag-fonte-mono: "JetBrains Mono", monospace;
+
+  /* Espaçamento */
+  --fag-espaco-sm: 0.75rem;
+  --fag-espaco-md: 1.5rem;
+  --fag-espaco-lg: 3rem;
+  --fag-espaco-xl: 5rem;
+
+  /* Layout */
+  --fag-largura-maxima: 1180px;
+  --fag-raio: 14px;
+  --fag-sombra: 0 20px 40px -20px rgba(11, 61, 46, 0.25);
+}
+
+/* ---------------------------------------------------------
+   2. RESET BÁSICO
+   --------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fag-fonte-corpo);
+  color: var(--fag-cor-texto);
+  background-color: var(--fag-cor-branco-osso);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Foco visível para acessibilidade de teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--fag-cor-verde-vivo);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Container utilitário */
+.fag-container {
+  width: 100%;
+  max-width: var(--fag-largura-maxima);
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+}
+
+/* Botão padrão do projeto */
+.fag-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  background-color: var(--fag-cor-botao);
+  color: var(--fag-cor-branco);
+  font-family: var(--fag-fonte-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.fag-btn-submit:hover {
+  background-color: var(--fag-cor-verde-vivo);
+  transform: translateY(-2px);
+}
+
+.fag-btn-submit:active {
+  transform: translateY(0);
+}
+
+/* ---------------------------------------------------------
+   3. HEADER
+   --------------------------------------------------------- */
+.fag-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--fag-cor-verde-escuro);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--fag-cor-borda);
+}
+
+.fag-header__conteudo {
+  max-width: var(--fag-largura-maxima);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.fag-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--fag-fonte-display);
+}
+
+.fag-logo__imagem {
+  height: 32px;
+  width: auto;
+}
+
+.fag-logo__divisor {
+  width: 1px;
+  height: 1.4rem;
+  background-color: var(--fag-cor-borda);
+}
+
+.fag-logo__evento {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--fag-cor-texto-header);
+  letter-spacing: 0.03em;
+}
+
+.fag-nav {
+  display: none;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.fag-nav__link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--fag-cor-texto-header);
+  transition: color 0.2s ease;
+}
+
+.fag-nav__link:hover {
+  color: var(--fag-cor-texto-header-hover);
+}
+
+.fag-nav__cta {
+  padding: 0.6rem 1.3rem;
+  font-size: 0.85rem;
+}
+
+/* ---------------------------------------------------------
+   4. HERO (RF01)
+   --------------------------------------------------------- */
+.fag-hero {
+  padding-block: var(--fag-espaco-xl) var(--fag-espaco-lg);
+  background:
+    radial-gradient(circle at 100% 0%, var(--fag-cor-verde-claro) 0%, transparent 55%),
+    var(--fag-cor-branco-osso);
+}
+
+.fag-hero__conteudo {
+  max-width: var(--fag-largura-maxima);
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--fag-espaco-lg);
+}
+
+.fag-hero__eyebrow {
+  font-family: var(--fag-fonte-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fag-cor-verde-vivo);
+  margin-bottom: var(--fag-espaco-sm);
+}
+
+.fag-hero__titulo {
+  font-family: var(--fag-fonte-display);
+  font-size: clamp(2.6rem, 9vw, 4.2rem);
+  line-height: 1.02;
+  font-weight: 700;
+  color: var(--fag-cor-verde-escuro);
+  letter-spacing: -0.01em;
+}
+
+.fag-hero__titulo-destaque {
+  color: var(--fag-cor-vermelho);
+}
+
+.fag-hero__slogan {
+  margin-top: var(--fag-espaco-md);
+  font-size: 1.1rem;
+  color: var(--fag-cor-texto-suave);
+  max-width: 32rem;
+}
+
+.fag-hero__info {
+  margin-top: var(--fag-espaco-lg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fag-espaco-lg);
+}
+
+.fag-hero__info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.fag-hero__info-item dt {
+  font-family: var(--fag-fonte-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fag-cor-texto-suave);
+  margin-bottom: 0.25rem;
+}
+
+.fag-hero__info-item dd {
+  font-family: var(--fag-fonte-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--fag-cor-texto);
+}
+
+.fag-hero__cta {
+  margin-top: var(--fag-espaco-lg);
+  width: fit-content;
+}
+
+/* --- Credencial / Ticket (elemento de assinatura) --- */
+.fag-hero__credencial {
+  display: flex;
+  justify-content: center;
+}
+
+.fag-ticket {
+  width: 100%;
+  max-width: 360px;
+  background-color: var(--fag-cor-verde-escuro);
+  color: var(--fag-cor-branco);
+  border-radius: var(--fag-raio);
+  box-shadow: var(--fag-sombra);
+  padding: var(--fag-espaco-md);
+  position: relative;
+  transform: rotate(-2deg);
+  transition: transform 0.4s ease;
+}
+
+.fag-ticket:hover {
+  transform: rotate(0deg);
+}
+
+.fag-ticket__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--fag-fonte-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  padding-bottom: var(--fag-espaco-md);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+}
+
+.fag-ticket__codigo {
+  color: var(--fag-cor-vermelho);
+  font-weight: 600;
+}
+
+.fag-ticket__corpo {
+  padding-block: var(--fag-espaco-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.fag-ticket__evento {
+  font-family: var(--fag-fonte-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.fag-ticket__ano {
+  font-family: var(--fag-fonte-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--fag-cor-verde-vivo);
+}
+
+.fag-ticket__perfuracao {
+  position: relative;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.25);
+  margin-block: 0.25rem;
+}
+
+.fag-ticket__perfuracao::before,
+.fag-ticket__perfuracao::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  background-color: var(--fag-cor-branco-osso);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.fag-ticket__perfuracao::before { left: -1.5rem; }
+.fag-ticket__perfuracao::after { right: -1.5rem; }
+
+.fag-ticket__rodape {
+  padding-top: var(--fag-espaco-md);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.fag-ticket__rodape-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.fag-ticket__rodape-label {
+  font-family: var(--fag-fonte-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.fag-ticket__rodape-valor {
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.fag-ticket__status {
+  color: var(--fag-cor-verde-vivo);
+}
+
+/* ---------------------------------------------------------
+   5. SEÇÃO "SOBRE" + CABEÇALHOS PADRÃO (RF02)
+   --------------------------------------------------------- */
+.fag-sobre {
+  padding-block: var(--fag-espaco-xl);
+}
+
+.fag-secao__cabecalho {
+  max-width: var(--fag-largura-maxima);
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+  max-width: 42rem;
+}
+
+.fag-secao__eyebrow {
+  font-family: var(--fag-fonte-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fag-cor-vermelho);
+  margin-bottom: 0.5rem;
+}
+
+.fag-secao__titulo {
+  font-family: var(--fag-fonte-display);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: var(--fag-cor-verde-escuro);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.fag-secao__descricao {
+  margin-top: var(--fag-espaco-sm);
+  color: var(--fag-cor-texto-suave);
+  font-size: 1.02rem;
+}
+
+/* --- Cards dos pilares: Grid --- */
+.fag-pilares {
+  max-width: var(--fag-largura-maxima);
+  margin: var(--fag-espaco-lg) auto 0;
+  padding-inline: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--fag-espaco-md);
+}
+
+.fag-card {
+  background-color: var(--fag-cor-branco);
+  border: 1px solid var(--fag-cor-borda);
+  border-radius: var(--fag-raio);
+  padding: var(--fag-espaco-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 4px solid var(--fag-cor-verde-vivo);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fag-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--fag-sombra);
+}
+
+.fag-card--empreendedorismo {
+  border-top-color: var(--fag-cor-vermelho);
+}
+
+.fag-card--ciencia {
+  border-top-color: var(--fag-cor-verde-escuro);
+}
+
+.fag-card__numero {
+  font-family: var(--fag-fonte-mono);
+  font-size: 0.85rem;
+  color: var(--fag-cor-texto-suave);
+}
+
+.fag-card__titulo {
+  font-family: var(--fag-fonte-display);
+  font-size: 1.3rem;
+  color: var(--fag-cor-texto);
+}
+
+.fag-card__texto {
+  color: var(--fag-cor-texto-suave);
+  font-size: 0.95rem;
+}
+
+/* --- Cronograma / Timeline --- */
+.fag-cronograma {
+  max-width: var(--fag-largura-maxima);
+  margin: var(--fag-espaco-xl) auto 0;
+  padding-inline: 1.25rem;
+}
+
+.fag-cronograma__titulo {
+  font-family: var(--fag-fonte-display);
+  font-size: 1.5rem;
+  color: var(--fag-cor-verde-escuro);
+  margin-bottom: var(--fag-espaco-lg);
+}
+
+.fag-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--fag-espaco-lg);
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--fag-cor-borda);
+}
+
+.fag-timeline__item {
+  position: relative;
+}
+
+.fag-timeline__marcador {
+  position: absolute;
+  left: -1.62rem;
+  top: 0.2rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--fag-cor-verde-vivo);
+  box-shadow: 0 0 0 4px var(--fag-cor-branco-osso);
+}
+
+.fag-timeline__dia {
+  font-family: var(--fag-fonte-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fag-cor-vermelho);
+}
+
+.fag-timeline__evento {
+  font-family: var(--fag-fonte-display);
+  font-size: 1.15rem;
+  margin-top: 0.3rem;
+  color: var(--fag-cor-texto);
+}
+
+.fag-timeline__descricao {
+  margin-top: 0.35rem;
+  color: var(--fag-cor-texto-suave);
+  font-size: 0.95rem;
+  max-width: 38rem;
+}
+
+/* ---------------------------------------------------------
+   6. FORMULÁRIO DE INSCRIÇÃO (RF03 / RF04)
+   --------------------------------------------------------- */
+.fag-inscricao {
+  padding-block: var(--fag-espaco-xl);
+  background-color: var(--fag-cor-verde-escuro);
+}
+
+.fag-inscricao__cabecalho {
+  max-width: var(--fag-largura-maxima);
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+  max-width: 38rem;
+}
+
+.fag-inscricao .fag-secao__eyebrow {
+  color: var(--fag-cor-verde-vivo);
+}
+
+.fag-inscricao .fag-secao__titulo {
+  color: var(--fag-cor-branco);
+}
+
+.fag-inscricao .fag-secao__descricao {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.fag-form-card {
+  max-width: 32rem;
+  margin: var(--fag-espaco-lg) auto 0;
+  padding-inline: 1.25rem;
+}
+
+.fag-form {
+  background-color: var(--fag-cor-branco);
+  border-radius: var(--fag-raio);
+  padding: var(--fag-espaco-lg) var(--fag-espaco-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fag-espaco-md);
+  box-shadow: var(--fag-sombra);
+}
+
+.fag-form__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.fag-form__rotulo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fag-cor-texto);
+}
+
+.fag-form__input {
+  font-family: var(--fag-fonte-corpo);
+  font-size: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--fag-cor-borda);
+  border-radius: 8px;
+  background-color: var(--fag-cor-branco-osso);
+  color: var(--fag-cor-texto);
+  transition: border-color 0.2s ease;
+}
+
+.fag-form__input:focus {
+  border-color: var(--fag-cor-verde-vivo);
+}
+
+.fag-form__input.fag-form__input--invalido {
+  border-color: var(--fag-cor-vermelho);
+}
+
+.fag-form__select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234f6358' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+.fag-form__erro {
+  font-size: 0.8rem;
+  color: var(--fag-cor-vermelho);
+  min-height: 1rem;
+}
+
+.fag-form__botao {
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.fag-form__mensagem {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--fag-cor-texto-suave);
+}
+
+/* ---------------------------------------------------------
+   7. MODAL DE FEEDBACK
+   --------------------------------------------------------- */
+.fag-modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(11, 61, 46, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 100;
+}
+
+.fag-modal[hidden] {
+  display: none;
+}
+
+.fag-modal__caixa {
+  background-color: var(--fag-cor-branco);
+  border-radius: var(--fag-raio);
+  padding: var(--fag-espaco-lg) var(--fag-espaco-md);
+  max-width: 26rem;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: var(--fag-sombra);
+  animation: fagModalEntrada 0.25s ease;
+}
+
+@keyframes fagModalEntrada {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.fag-modal__icone {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.fag-modal__titulo {
+  font-family: var(--fag-fonte-display);
+  font-size: 1.3rem;
+  color: var(--fag-cor-verde-escuro);
+}
+
+.fag-modal__texto {
+  color: var(--fag-cor-texto-suave);
+  font-size: 0.95rem;
+}
+
+.fag-modal__botao {
+  margin-top: 0.5rem;
+}
+
+.fag-modal--erro .fag-modal__titulo {
+  color: var(--fag-cor-vermelho);
+}
+
+/* ---------------------------------------------------------
+   8. FOOTER
+   --------------------------------------------------------- */
+.fag-footer {
+  background-color: #061f17;
+  color: rgba(255, 255, 255, 0.7);
+  padding-block: var(--fag-espaco-lg);
+}
+
+.fag-footer__conteudo {
+  max-width: var(--fag-largura-maxima);
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--fag-espaco-md);
+}
+
+.fag-logo--footer .fag-logo__evento {
+  color: var(--fag-cor-branco);
+}
+
+.fag-footer__texto {
+  font-size: 0.85rem;
+}
+
+.fag-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.fag-footer__link {
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.fag-footer__link:hover {
+  color: var(--fag-cor-verde-vivo);
+}
+
+.fag-footer__copy {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* =========================================================
+   9. MEDIA QUERIES — Mobile First (RNF03)
+   A partir daqui, layout se adapta para telas maiores
+   ========================================================= */
+
+/* Tablets (≥ 600px) */
+@media (min-width: 600px) {
+  .fag-hero__info {
+    gap: var(--fag-espaco-xl);
+  }
+
+  .fag-pilares {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktops (≥ 900px) */
+@media (min-width: 900px) {
+  .fag-nav {
+    display: flex;
+  }
+
+  .fag-hero__conteudo {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .fag-hero__texto {
+    flex: 1;
+  }
+
+  .fag-hero__credencial {
+    flex: 0 0 380px;
+  }
+
+  .fag-pilares {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .fag-footer__conteudo {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Telas grandes (≥ 1200px) */
+@media (min-width: 1200px) {
+  .fag-hero__titulo {
+    font-size: 4.6rem;
+  }
+}
